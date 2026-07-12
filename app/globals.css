@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-schibsted);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
+
+  /* Surfaces — warm near-black */
+  --color-canvas: #0a0908;
+  --color-panel: #100e0a;
+  --color-raise: #17130b;
+
+  /* Text — warm */
+  --color-ink: #f7f2e8;
+  --color-body: #aaa08c;
+  --color-faint: #6d6555;
+
+  /* Lines — gold-tinted */
+  --color-line: rgba(226, 194, 120, 0.12);
+  --color-line-strong: rgba(226, 194, 120, 0.26);
+
+  /* Accent — Hermes gold (the private / personal brain) */
+  --color-accent: #f5c73d;
+  --color-accent-soft: #ffdd7a;
+  --color-accent-deep: #a67c1a;
+
+  /* Shared — Revoca cyan (the company / shared brain) */
+  --color-shared: #5ec7d6;
+  --color-shared-soft: #93e0ea;
+  --color-shared-deep: #2a7f8b;
+}
+
+html {
+  scroll-padding-top: 88px;
+  overflow-y: auto;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans), -apple-system, system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "cv01" on;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(245, 199, 61, 0.24);
+  color: #fff;
+}
+
+/* Subtle scrollbar that matches the canvas */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #221d12;
+  border-radius: 5px;
+  border: 2px solid var(--color-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f2817;
+}
+
+/* Typing cursor blink (personal brain demo) */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Soft pulse for live status dots */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Ambient current flowing along active wires */
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* ── Pixel wordmark (REVOCA-HERMES) ─────────────────────────────── */
+.wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-pixel), monospace;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  padding: 0 0.14em 0.14em 0;
+  /* Sized against the banner container so it always fits at any width */
+  font-size: clamp(1rem, 6.6cqi, 4.4rem);
+}
+.wordmark__layer {
+  display: block;
+  margin: 0;
+  white-space: nowrap;
+}
+.wordmark__fill {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #ffe98f 0%,
+    #ffd24d 42%,
+    #d68a1f 74%,
+    #a05c12 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.5px rgba(60, 42, 8, 0.4);
+}
+.wordmark__echo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(245, 199, 61, 0.5);
+}
+.wordmark__echo--1 {
+  transform: translate(0.09em, 0.11em);
+  opacity: 0.55;
+}
+.wordmark__echo--2 {
+  transform: translate(0.18em, 0.22em);
+  opacity: 0.28;
+}
+
+/* Slow rotation for the caduceus wing sheen */
+@keyframes sheen {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
