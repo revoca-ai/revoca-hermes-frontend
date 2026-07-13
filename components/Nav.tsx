@@ -7,10 +7,10 @@ import { BOOKING_URL } from "@/lib/site";
 import HermesMark from "./HermesMark";
 
 const links: { label: string; href: string }[] = [
-  { label: "Two brains", href: "/#two-brains" },
-  { label: "What it does", href: "/#capabilities" },
-  { label: "Trust", href: "/#trust" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "Two brains", href: "#two-brains" },
+  { label: "What it does", href: "#capabilities" },
+  { label: "Trust", href: "#trust" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export default function Nav() {

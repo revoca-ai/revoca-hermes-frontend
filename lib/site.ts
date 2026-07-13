@@ -1,4 +1,4 @@
-export const SITE_URL = "https://hermes.revocaai.xyz";
+export const SITE_URL = "https://revocaai.xyz/hermes";
 export const SITE_NAME = "Revoca-hermes";
 export const SITE_TITLE = "Revoca-hermes — The private brain for people who run the company";
 export const SITE_DESCRIPTION =

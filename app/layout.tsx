@@ -86,6 +86,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${schibsted.variable} ${instrument.variable} ${jetbrains.variable} ${pixel.variable}`}
+      suppressHydrationWarning
     >
       <body className="antialiased" suppressHydrationWarning>
         <div className="relative z-10">{children}</div>

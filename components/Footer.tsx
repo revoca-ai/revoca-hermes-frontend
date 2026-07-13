@@ -9,10 +9,10 @@ const columns: {
   {
     title: "Hermes",
     links: [
-      { label: "Two brains", href: "/#two-brains" },
-      { label: "What it does", href: "/#capabilities" },
-      { label: "Trust", href: "/#trust" },
-      { label: "FAQ", href: "/#faq" },
+      { label: "Two brains", href: "#two-brains" },
+      { label: "What it does", href: "#capabilities" },
+      { label: "Trust", href: "#trust" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
   {
@@ -28,7 +28,7 @@ const columns: {
     links: [
       { label: "Beta on Telegram", href: BETA_BOT_URL, external: true },
       { label: "GitHub", href: GITHUB_URL, external: true },
-      { label: "FAQ", href: "/#faq" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
 ];
