@@ -1,8 +1,16 @@
 services:
   hermes-frontend:
-    build: .
+    build:
+      context: .
+      args:
+        # Baked into the client bundle at build time (publishable = public).
+        # Value comes from .env next to this file (compose auto-loads it).
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
     image: revoca-hermes-frontend
     container_name: hermes-frontend
     restart: unless-stopped
+    environment:
+      # Server-side Clerk credential — runtime only, never baked into the image.
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY}
     ports:
       - "127.0.0.1:3000:3000"
