@@ -30,8 +30,8 @@ async function loadFont(family: string, text: string): Promise<ArrayBuffer> {
   return res.arrayBuffer();
 }
 
-const TITLE = "The whole company in your head.";
-const ACCENT = "Plus a mind that’s only yours.";
+const TITLE = "Revoca knows your company.";
+const ACCENT = "Revoca-hermes understands you.";
 const WORDMARK = "Revoca-hermes";
 const BADGE = "PERSONAL BRAIN · BUILT ON REVOCA";
 const FOOTER = "hermes.revocaai.xyz · early prototype";

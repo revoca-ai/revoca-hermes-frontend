@@ -79,8 +79,10 @@ export default function Hero() {
           variants={fadeUp}
           className="mb-9 max-w-[440px] text-[16px] leading-[1.6] text-body sm:text-[18px]"
         >
-          The whole company in your head. Plus a mind that&apos;s{" "}
-          <em className="font-serif italic text-accent-soft">only yours</em>.
+          Revoca knows your company.
+          <br />
+          Revoca-hermes understands{" "}
+          <em className="font-serif italic text-accent-soft">you</em>.
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex flex-col items-center gap-3 sm:flex-row">

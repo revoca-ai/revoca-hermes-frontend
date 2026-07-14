@@ -25,10 +25,7 @@ export default function CTA() {
         </FadeIn>
         <FadeIn delay={0.08}>
           <h2 className="mx-auto max-w-[720px] text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[46px]">
-            Give yourself the whole company.
-            <br />
-            And a mind of your{" "}
-            <em className="font-serif font-normal italic text-accent-soft">own</em>.
+            Give yourself a second brain.
           </h2>
         </FadeIn>
         <FadeIn delay={0.16}>
