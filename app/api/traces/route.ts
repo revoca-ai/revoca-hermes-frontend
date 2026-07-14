@@ -11,6 +11,7 @@
  * GET /api/traces — a tiny liveness/echo endpoint documenting the contract.
  */
 import { NextResponse } from "next/server";
+import { OBS_ENABLED, obsDisabled } from "@/lib/obs/enabled";
 import { ingestRun } from "@/lib/obs/store";
 import type { Run } from "@/lib/obs/types";
 
@@ -18,6 +19,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  if (!OBS_ENABLED) return obsDisabled();
   let body: unknown;
   try {
     body = await req.json();
@@ -43,6 +45,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
+  if (!OBS_ENABLED) return obsDisabled();
   return NextResponse.json({
     endpoint: "/api/traces",
     method: "POST",

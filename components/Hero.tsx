@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { BOOKING_URL } from "@/lib/site";
 import HermesWordmark from "./HermesWordmark";
+import JoinWaitlistButton from "./JoinWaitlistButton";
 
 const stagger = {
   hidden: {},
@@ -84,14 +84,9 @@ export default function Hero() {
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex flex-col items-center gap-3 sm:flex-row">
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-accent px-7 py-3 text-[15px] font-semibold text-[#1a1405] shadow-[0_8px_30px_-8px_rgba(245,199,61,0.5)] transition-all duration-200 hover:bg-accent-soft"
-          >
-            Request access
-          </a>
+          <JoinWaitlistButton className="cursor-pointer rounded-lg bg-accent px-7 py-3 text-[15px] font-semibold text-[#1a1405] shadow-[0_8px_30px_-8px_rgba(245,199,61,0.5)] transition-all duration-200 hover:bg-accent-soft">
+            Join the waitlist
+          </JoinWaitlistButton>
           <a
             href="#product-demo"
             className="rounded-lg border border-line-strong bg-panel/60 px-7 py-3 text-[15px] font-medium text-ink backdrop-blur-sm transition-colors duration-200 hover:border-accent/40 hover:text-accent-soft"

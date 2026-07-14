@@ -7,6 +7,7 @@
  * over the SAME filtered set so the dashboard numbers always match the view.
  */
 import { NextResponse } from "next/server";
+import { OBS_ENABLED, obsDisabled } from "@/lib/obs/enabled";
 import { getRuns } from "@/lib/obs/store";
 import { aggregate, computeAlerts, filterRuns, searchSpans, type RunFilter } from "@/lib/obs/query";
 import type { Status } from "@/lib/obs/types";
@@ -15,6 +16,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
+  if (!OBS_ENABLED) return obsDisabled();
   const url = new URL(req.url);
   const p = url.searchParams;
   const num = (k: string) => (p.get(k) != null ? Number(p.get(k)) : undefined);

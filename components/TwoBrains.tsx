@@ -4,7 +4,7 @@ import FadeIn from "./FadeIn";
 import { Container, SectionHeading } from "./Section";
 
 const SHARED = ["Every team's decisions, one graph", "Queryable by the whole company"];
-const PRIVATE = ["Your notes, board threads, plans", "Every action — yours to see alone"];
+const PRIVATE = ["Your notes, board threads, plans", "Every action, yours to see alone"];
 
 export default function TwoBrains() {
   return (

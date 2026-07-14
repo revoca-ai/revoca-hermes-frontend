@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { BOOKING_URL } from "@/lib/site";
 import HermesMark from "./HermesMark";
+import JoinWaitlistButton from "./JoinWaitlistButton";
 
 const links: { label: string; href: string }[] = [
+  { label: "See it work", href: "#product-demo" },
   { label: "Two brains", href: "#two-brains" },
-  { label: "What it does", href: "#capabilities" },
-  { label: "Trust", href: "#trust" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Vision", href: "#vision" },
 ];
 
 export default function Nav() {
@@ -56,14 +55,9 @@ export default function Nav() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-accent px-4 py-2 text-[14px] font-semibold text-[#1a1405] transition-colors duration-200 hover:bg-accent-soft"
-          >
-            Request access
-          </a>
+          <JoinWaitlistButton className="cursor-pointer rounded-lg bg-accent px-4 py-2 text-[14px] font-semibold text-[#1a1405] transition-colors duration-200 hover:bg-accent-soft">
+            Join the waitlist
+          </JoinWaitlistButton>
         </div>
 
         {/* Mobile toggle */}
@@ -109,15 +103,12 @@ export default function Nav() {
                   {link.label}
                 </a>
               ))}
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <JoinWaitlistButton
                 onClick={() => setOpen(false)}
-                className="mt-3 rounded-lg bg-accent py-2.5 text-center text-[14px] font-semibold text-[#1a1405] transition-colors hover:bg-accent-soft"
+                className="mt-3 w-full cursor-pointer rounded-lg bg-accent py-2.5 text-center text-[14px] font-semibold text-[#1a1405] transition-colors hover:bg-accent-soft"
               >
-                Request access
-              </a>
+                Join the waitlist
+              </JoinWaitlistButton>
             </div>
           </motion.div>
         )}

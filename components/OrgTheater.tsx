@@ -82,21 +82,31 @@ const chipIcons = {
 /* ── wire ────────────────────────────────────────────────────────── */
 type WireMode = "idle" | "down" | "up";
 
-function Wire({ d, mode }: { d: string; mode: WireMode }) {
+function Wire({
+  d,
+  mode,
+  color = "#f5c73d",
+  idle = "rgba(226,194,120,0.13)",
+}: {
+  d: string;
+  mode: WireMode;
+  color?: string;
+  idle?: string;
+}) {
   return (
     <>
-      <path d={d} fill="none" stroke="rgba(226,194,120,0.13)" strokeWidth="1.5" />
+      <path d={d} fill="none" stroke={idle} strokeWidth="1.5" />
       {mode !== "idle" && (
         <path
           d={d}
           fill="none"
-          stroke="#f5c73d"
+          stroke={color}
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeDasharray="4 10"
           style={{
             animation: `wire-flow 0.8s linear infinite${mode === "up" ? " reverse" : ""}`,
-            filter: "drop-shadow(0 0 4px rgba(245,199,61,0.4))",
+            filter: `drop-shadow(0 0 4px ${color}66)`,
           }}
         />
       )}
@@ -211,10 +221,10 @@ const LOOP_AT = 13800;
 const CAPTIONS: Record<number, string> = {
   0: "standing by",
   1: "you → CEO · task via gmail",
-  2: "CEO splits the work",
+  2: "CEO reads the company brain",
   3: "briefs → CTO & CMO",
-  4: "CTO → github · spawns temp scout",
-  5: "CMO spawns web-research + x-poster",
+  4: "CTO → github · grounded in brain",
+  5: "CMO → web + x · grounded in brain",
   6: "temps report back & dissolve",
   7: "CTO & CMO report to CEO",
   8: "CEO → you · one thread, done",
@@ -249,6 +259,12 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
   const scoutVisible = step >= 4 && step < 7;
   const tempsVisible = step >= 5 && step < 7;
 
+  // Which agents are actively reading the shared company brain right now.
+  const groundCentral = step === 1 || step === 2 || step === 3 || step === 7;
+  const groundCTO = step === 4 || step === 5 || step === 6;
+  const groundCMO = step === 5 || step === 6;
+  const grounding = groundCentral || groundCTO || groundCMO;
+
   const wires: { d: string; mode: WireMode }[] = [
     { d: "M450 52 V200", mode: step === 1 ? "down" : step === 8 ? "up" : "idle" },
     { d: "M450 200 V300 H225 V368", mode: step === 3 ? "down" : step === 7 ? "up" : "idle" },
@@ -256,15 +272,19 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
   ];
   if (scoutVisible)
     wires.push({
-      d: "M225 368 V506",
+      d: "M225 368 V452",
       mode: step === 4 || step === 5 ? "down" : step === 6 ? "up" : "idle",
     });
   if (tempsVisible) {
     wires.push(
-      { d: "M675 368 V444 H585 V506", mode: step === 5 ? "down" : step === 6 ? "up" : "idle" },
-      { d: "M675 368 V444 H765 V506", mode: step === 5 ? "down" : step === 6 ? "up" : "idle" },
+      { d: "M675 368 V420 H585 V452", mode: step === 5 ? "down" : step === 6 ? "up" : "idle" },
+      { d: "M675 368 V420 H765 V452", mode: step === 5 ? "down" : step === 6 ? "up" : "idle" },
     );
   }
+
+  // Cyan "grounding" beams rising from the company brain into whoever is reading it.
+  const CYAN = "#5ec7d6";
+  const CYAN_IDLE = "rgba(94,199,214,0.16)";
 
   return (
     <section id="product-demo" className="border-t border-line py-24 sm:py-32">
@@ -326,6 +346,10 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
                   {wires.map((w, i) => (
                     <Wire key={i} d={w.d} mode={w.mode} />
                   ))}
+                  {/* company-brain grounding beams (cyan, rising from the shared brain) */}
+                  <Wire d="M450 516 V300" mode={groundCentral ? "down" : "idle"} color={CYAN} idle={CYAN_IDLE} />
+                  <Wire d="M225 516 V400" mode={groundCTO ? "down" : "idle"} color={CYAN} idle={CYAN_IDLE} />
+                  <Wire d="M675 516 V400" mode={groundCMO ? "down" : "idle"} color={CYAN} idle={CYAN_IDLE} />
                 </svg>
 
                 {/* permanent nodes */}
@@ -402,7 +426,7 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
                     <AgentCard
                       key="scout"
                       x={225}
-                      y={506}
+                      y={452}
                       w={152}
                       temp
                       scan
@@ -416,7 +440,7 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
                     <AgentCard
                       key="web"
                       x={585}
-                      y={506}
+                      y={452}
                       w={152}
                       temp
                       scan
@@ -430,7 +454,7 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
                     <AgentCard
                       key="xpost"
                       x={765}
-                      y={506}
+                      y={452}
                       w={152}
                       temp
                       name="x-poster"
@@ -440,6 +464,33 @@ export default function OrgTheater({ debugStep }: { debugStep?: number }) {
                     />
                   )}
                 </AnimatePresence>
+
+                {/* company brain — the shared foundation every agent reads from */}
+                <div className="absolute inset-x-3 bottom-2.5">
+                  <div
+                    className={`relative flex items-center justify-between overflow-hidden rounded-lg border px-3 py-2 transition-colors duration-500 ${
+                      grounding ? "border-shared/50 bg-shared/10" : "border-shared/25 bg-shared/5"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-shared-soft">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-shared"
+                        style={grounding ? { animation: "status-pulse 1s ease-in-out infinite" } : undefined}
+                      />
+                      Revoca · company brain
+                    </span>
+                    <span className="font-mono text-[9.5px] text-shared/70">
+                      {grounding ? "reading…" : "shared context · every brain reads"}
+                    </span>
+                    {grounding && (
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-shared/20 to-transparent"
+                        style={{ animation: "brain-sweep 2.4s linear infinite" }}
+                      />
+                    )}
+                  </div>
+                </div>
               </div>
 
               {/* memory rail */}

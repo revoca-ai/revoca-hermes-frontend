@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import HermesMark from "@/components/HermesMark";
+import { OBS_ENABLED } from "@/lib/obs/enabled";
 
 export const metadata: Metadata = {
   title: "Observability",
@@ -9,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ObservabilityLayout({ children }: { children: React.ReactNode }) {
+  if (!OBS_ENABLED) notFound();
   return (
     <div className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-xl">

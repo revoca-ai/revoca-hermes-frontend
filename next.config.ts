@@ -3,13 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "standalone",
-  basePath: "/hermes",
-  async redirects() {
-    return [
-      // Root of the app server isn't a page — send it to the basePath.
-      { source: "/", destination: "/hermes", basePath: false, permanent: false },
-    ];
-  },
+  // Served at the root of its own subdomain (hermes.revocaai.xyz) — no basePath.
 };
 
 export default nextConfig;

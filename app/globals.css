@@ -94,6 +94,16 @@ body {
   }
 }
 
+/* Sweep across the company-brain bar while it is being read */
+@keyframes brain-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
 /* ── Pixel wordmark (REVOCA-HERMES) ─────────────────────────────── */
 .wordmark {
   position: relative;

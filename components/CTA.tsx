@@ -3,7 +3,7 @@
 import FadeIn from "./FadeIn";
 import { Container } from "./Section";
 import HermesMark from "./HermesMark";
-import { BOOKING_URL, BETA_BOT_URL } from "@/lib/site";
+import JoinWaitlistButton from "./JoinWaitlistButton";
 
 export default function CTA() {
   return (
@@ -25,37 +25,23 @@ export default function CTA() {
         </FadeIn>
         <FadeIn delay={0.08}>
           <h2 className="mx-auto max-w-[720px] text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[46px]">
-            Give yourself the whole company —
+            Give yourself the whole company.
             <br />
-            and a mind of your{" "}
+            And a mind of your{" "}
             <em className="font-serif font-normal italic text-accent-soft">own</em>.
           </h2>
         </FadeIn>
         <FadeIn delay={0.16}>
-          <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-[1.7] text-body">
-            Revoca-hermes is rolling out to a small group of leadership design
-            partners. We&apos;ll connect your shared brain, provision your
-            private one, and hand you your agent.
+          <p className="mx-auto mt-5 max-w-[480px] text-[16px] leading-[1.7] text-body">
+            An early prototype, launching in the open. Open source,
+            self-hostable, yours to run. Get in before the door opens.
           </p>
         </FadeIn>
         <FadeIn delay={0.22}>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-accent px-8 py-3.5 text-[15px] font-semibold text-[#1a1405] shadow-[0_8px_30px_-8px_rgba(245,199,61,0.5)] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_8px_36px_-6px_rgba(245,199,61,0.6)]"
-            >
-              Request access
-            </a>
-            <a
-              href={BETA_BOT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-line-strong bg-panel/60 px-8 py-3.5 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent-soft"
-            >
-              Try the beta
-            </a>
+          <div className="mt-9 flex items-center justify-center">
+            <JoinWaitlistButton className="cursor-pointer rounded-lg bg-accent px-8 py-3.5 text-[15px] font-semibold text-[#1a1405] shadow-[0_8px_30px_-8px_rgba(245,199,61,0.5)] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_8px_36px_-6px_rgba(245,199,61,0.6)]">
+              Join the waitlist
+            </JoinWaitlistButton>
           </div>
         </FadeIn>
       </Container>

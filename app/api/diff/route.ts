@@ -3,6 +3,7 @@
  * where they diverged, with per-step cost/token deltas.
  */
 import { NextResponse } from "next/server";
+import { OBS_ENABLED, obsDisabled } from "@/lib/obs/enabled";
 import { getRun } from "@/lib/obs/store";
 import { diffRuns } from "@/lib/obs/query";
 
@@ -10,6 +11,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
+  if (!OBS_ENABLED) return obsDisabled();
   const p = new URL(req.url).searchParams;
   const aId = p.get("a");
   const bId = p.get("b");

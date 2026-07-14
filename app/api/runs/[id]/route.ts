@@ -4,6 +4,7 @@
  * deep-link resolves to.
  */
 import { NextResponse } from "next/server";
+import { OBS_ENABLED, obsDisabled } from "@/lib/obs/enabled";
 import { getRun } from "@/lib/obs/store";
 import { handoffEdges, rollupByAgent } from "@/lib/obs/query";
 
@@ -11,6 +12,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+  if (!OBS_ENABLED) return obsDisabled();
   const { id } = await ctx.params;
   const run = await getRun(id);
   if (!run) return NextResponse.json({ error: `run ${id} not found` }, { status: 404 });
